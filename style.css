@@ -1,0 +1,207 @@
+/* --- GENEL AYARLAR --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f172a; /* Gece Modu Arka Plan */
+    color: #f8fafc;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    transition: background-color 0.5s, color 0.5s;
+    overflow-x: hidden;
+}
+
+/* --- AYDINLIK MOD (Gündüz) --- */
+body.light-mode {
+    background-color: #fff0f3;
+    color: #ff4d6d;
+}
+
+body.light-mode header {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    border: 1px solid #ffb7c5;
+}
+
+/* --- HEADER VE SAYAÇLAR --- */
+header {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    color: #fbbf24;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid #475569;
+    margin-bottom: 30px;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 10px; }
+#timer { font-size: 2.5rem; font-weight: bold; margin-top: 15px; }
+
+/* --- FOTOĞRAF GALERİSİ --- */
+.photos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.photos img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 5px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    cursor: zoom-in;
+}
+
+.photos img:hover {
+    transform: scale(1.1);
+    z-index: 1;
+}
+
+/* --- VİDEO BÖLÜMÜ --- */
+.video-container {
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+}
+
+video {
+    width: 300px;
+    border-radius: 20px;
+    border: 5px solid white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: all 0.5s ease;
+    cursor: pointer;
+}
+
+video:hover, video:focus {
+    width: 450px;
+    transform: scale(1.02);
+}
+
+/* --- NOTLAR BÖLÜMÜ --- */
+#notes {
+    margin-top: 50px;
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+body.light-mode #notes { background: #ffe3e8; }
+
+textarea {
+    width: 85%;
+    height: 120px;
+    border-radius: 15px;
+    padding: 15px;
+    background-color: #334155;
+    color: white;
+    border: 2px solid #fbbf24;
+    font-size: 1rem;
+    outline: none;
+}
+
+body.light-mode textarea {
+    background-color: white;
+    color: #333;
+    border: 2px solid #ff758c;
+}
+
+.note-item {
+    background: #334155;
+    margin: 15px auto;
+    padding: 15px;
+    width: 75%;
+    border-radius: 10px;
+    border-left: 8px solid #fbbf24;
+    text-align: left;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    line-height: 1.6;
+}
+
+body.light-mode .note-item {
+    background: white;
+    border-left: 8px solid #ff758c;
+    color: #333;
+}
+
+/* --- YILDIZLAR SİSTEMİ --- */
+#stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10001;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: move-stars linear infinite;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+body.light-mode .star {
+    background: #ff4d6d; /* Pembe Yıldızlar */
+    box-shadow: 0 0 8px rgba(255, 77, 109, 0.5);
+}
+
+@keyframes move-stars {
+    from { transform: translateY(105vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* --- MODAL (BÜYÜK FOTO) --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 20000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    cursor: zoom-out;
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* --- ŞİFRE EKRANI --- */
+#login-screen {
+    background: radial-gradient(circle, #1e293b 0%, #0f172a 100%) !important;
+}
+
+#login-screen h2, #login-screen p, #login-screen form {
+    position: relative;
+    z-index: 10002;
+}
+
+#passwordInput:focus {
+    outline: none;
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+}
+
+button {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}

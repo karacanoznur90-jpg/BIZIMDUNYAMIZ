@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bizim Dünyamız</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* CSS kodunu buraya sabitledim ki ekranda yazı olarak görünmesin */
+        video {
+            border-radius: 20px;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="stars-container"></div>
+
+    <button id="theme-toggle" onclick="toggleTheme()" style="position: fixed; top: 20px; right: 20px; z-index: 1000; border-radius: 50%; width: 50px; height: 50px; padding: 0; cursor: pointer; border: none; background: #fbbf24; font-size: 1.5rem;">
+        🌓
+    </button>
+
+    <header>
+        <h1>Seni Çok Seviyorum ❤️</h1>
+        <p style="font-style: italic; color: #fff;">19 Haziran 2023 - Kalplerimizin birleştiği o an...</p>
+        
+        <div id="countdown-container">
+            <p>Büyük Güne Kalan Süre:</p>
+            <div id="timer">Yükleniyor...</div>
+        </div>
+
+        <div id="days-passed-container" style="margin-top: 10px; font-size: 1.2rem; color: #fff;">
+            3 Mayıs 2021'den beri tam <span id="daysCount" style="font-weight: bold;">...</span> gündür beraberiz. ❤️
+        </div>
+    </header>
+
+    <main>
+        <section id="gallery">
+            <h2>Anılarımız</h2>
+            <div class="photos">
+                <img src="foto1.jpeg" alt="Anı 1">
+                <img src="foto2.jpeg" alt="Anı 2"> 
+                <img src="foto3.jpeg" alt="Anı 3">
+                <img src="foto4.jpeg" alt="Anı 4">
+                <img src="foto5.jpeg" alt="Anı 5">
+                <img src="foto6.jpeg" alt="Anı 6"> 
+                <img src="foto7.jpeg" alt="Anı 7">
+                <img src="foto8.jpeg" alt="Anı 8"> 
+                <img src="foto9.jpeg" alt="Anı 9">
+                <img src="foto10.jpeg" alt="Anı 10">
+                <img src="foto11.jpeg" alt="Anı 11">
+            </div>
+        </section>
+
+        <section class="live-gallery" style="margin: 40px auto; max-width: 900px; text-align: center; padding: 10px;">
+            <h2 style="color: #ff4d6d; font-family: 'Dancing Script', cursive; font-size: 2rem;">☁️ Canlı Anı Kumbaramız</h2>
+            <p style="color: #666; margin-bottom: 20px;">Drive klasörüne ne eklersek burada belirir!</p>
+            
+            <div style="border: 8px solid #fff; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); overflow: hidden; background: white;">
+                <iframe src="https://drive.google.com/embeddedfolderview?id=1uodx201lCaQR62PEvbmw8hKR0bNt0XSF#grid" 
+                        style="width:100%; height:550px; border:0;" 
+                        frameborder="0">
+                </iframe>
+            </div>
+        </section>
+
+        <section id="video-bolumu">
+            <h2>Bizim Anlarımız</h2>
+            <div class="video-container">
+                <video id="myVideo" controls>
+                    <source src="bizim_video.mp4" type="video/mp4">
+                    Tarayıcınız video etiketini desteklemiyor.
+                </video>
+            </div>
+        </section>
+
+        <section id="notes">
+            <h2>Bize Özel Notlar</h2>
+            <textarea id="noteInput" placeholder="Buraya bir not bırak..."></textarea>
+            <button onclick="saveNote()">Notu Ekle</button>
+            <div id="notesList"></div>
+        </section>
+    </main>
+
+    <div id="photoModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="imgFull">
+    </div>
+
+    <div id="login-screen" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0f172a; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center;">
+        <h2 style="color: #fbbf24; margin-bottom: 20px;">❤️ Gizli Dünyamıza Giriş ❤️</h2>
+        <p style="margin-bottom: 20px;">İpucu: Sevgili olma tarihimiz?</p>
+        
+        <form onsubmit="event.preventDefault(); checkPassword();" style="display: flex; flex-direction: column; align-items: center;">
+            <input type="text" id="passwordInput" placeholder="Cevabı buraya yaz..." 
+                   style="padding: 12px; border-radius: 10px; border: none; width: 250px; text-align: center; font-size: 1rem; color: #333;">
+            
+            <button type="submit" style="margin-top: 20px; background: #fbbf24; color: #0f172a; border: none; padding: 12px 30px; border-radius: 10px; font-weight: bold; cursor: pointer;">
+                Giriş Yap
+            </button>
+        </form>
+        
+        <p id="error-msg" style="color: #ef4444; margin-top: 15px; display: none;">Oww, bu değil sanırım... ❤️</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
